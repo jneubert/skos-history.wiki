@@ -18,9 +18,11 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
   - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaInsertions} 
   - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaDeletions}
 
+These concepts are implemented in the examples below.
+
 ### Example Query
 
-This setup can be used to compute, for example, the inserted concepts for an upgrade from one version to another through a SPARQL query:
+An RDF dataset as described above can be used to compute, for example, the inserted concepts for an upgrade from one version to another through a SPARQL query:
 
 ```perl
 PREFIX dcterms: <http://purl.org/dc/terms/>
