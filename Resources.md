@@ -1,0 +1,7 @@
+### Related Work
+
+[W3C SKOS Wiki Page on Concept Evolution](http://www.w3.org/2001/sw/wiki/SKOS/Issues/ConceptEvolution)
+
+### Github
+
+Tutorial: [How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
