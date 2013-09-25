@@ -4,4 +4,5 @@
 
 ### Github
 
-Tutorial: [How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
+* [Tutorial: How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
+* [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown)
