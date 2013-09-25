@@ -1,13 +1,13 @@
-The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
-
 ### Basic concepts
+
+The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 - The current version of the vocabulary is loaded as the default graph.
 - Each version of the vocabulary is loaded as a named graph.
-- Deltas between the versions are computed based on files.
+- Deltas between the versions are computed based on sorted ntriples files (ignoring blank nodes, which should not be essential to SKOS vocabularies).
 - For each delta, the inserstions and deletions for this delta are loaded as separate named graphs.
-- For describing versions and deltas, a [skos-history ontology](https://github.com/jneubert/skos-history/blob/master/skos-history.ttl) (sh) is introduced.
-- The versions and deltas are interlinked as follows (TODO: improve notation):
+- A [skos-history ontology](https://github.com/jneubert/skos-history/blob/master/skos-history.ttl) (sh) is introduced for describing versions and deltas.
+- The versions and deltas are interlinked as follows: (TODO: improve notation)
   - {skos:Scheme} dcterms:hasVersion {sh:SchemeVersion}
   - {sh:SchemeVersion} dcterms:isVersionOf {skos:Scheme}
   - {sh:SchemeVersion} sh:hasDelta {sh:SchemeDelta}
@@ -22,7 +22,7 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 This setup can be used to compute, for example, the inserted concepts for an upgrade from one version to another through a SPARQL query:
 
-```yaml
+```perl
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl:     <http://www.w3.org/2002/07/owl#>
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -65,27 +65,27 @@ ORDER BY ?s
 
 ### Public SPARQL Endpoint for Experimenting
 
-The above query should be executable through the **public example endpoint**
+The above query should be executable through the example endpoint
 
 **http://zbw.eu/beta/sparql/stwv/query**
 
-which contains the published SKOS versions of [STW Thesaurus for Economics](http://zbw.eu/stw). A [HTML form for query input](http://zbw.eu/beta/sparql/stwv.html) is available.
+which contains the published SKOS versions of [STW Thesaurus for Economics](http://zbw.eu/stw). A HTML [form for query input](http://zbw.eu/beta/sparql/stwv.html) is available. The endpoint is driven by (and the code published here was tested against) a Jena Fueseki (1.0.0) server. The code should be executable against other SPARQL 1.1 compliant servers. 
 
 ### More Queries
 
-Further SPARQL queries are available at [here](https://github.com/jneubert/skos-history/tree/master/sparql). Contributions are welcome!
+Further SPARQL queries are available at [here](https://github.com/jneubert/skos-history/tree/master/sparql) - contributions are welcome!
 
 ### Data Loading
 
-The bash script for loading the STW data and creating the interlinking triples according to the above description is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
+The bash script for loading the STW data and creating the interlinking triples according to the above concepts is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
 
 It's based on:
 - [Fuseki](http://jena.apache.org/documentation/serving_data/), part of the Apache Jena project
-- [rdf.sh](https://github.com/seebi/rdf.sh) by Sebastian Tramp
-- [rapper](http://librdf.org/raptor/rapper.html) by Redland
+- [rdf.sh](https://github.com/seebi/rdf.sh), by Sebastian Tramp
+- [rapper](http://librdf.org/raptor/rapper.html), by Redland
 
 Please feel free to experiment. If not available locally, the STW data is downloaded automatically. It should be possible to adapt the script for other SKOS vocabularies - contributions much appreciated.
 
-### Note:
+### Note
 
-The method described here aims at versioned SKOS vocabularies. This includes vocabularies which are updated continuously (e.g., LCSH), *if* snapshots of the complete vocabulary can be taken and stored as file (e.g. every first of month), or are made available by the publisher (as it is the true for LCSH, too). It is not applicable to a continuous stream of vocabulary updates without the availability of such full snapshots.
+The method described here aims at versioned SKOS vocabularies. This includes vocabularies which are updated continuously (e.g., LCSH), *if* snapshots of the complete vocabulary can be taken and stored as files (e.g. every first of month), or are made available by the publisher (as it is the true for LCSH, too). It is not applicable to a continuous stream of vocabulary updates without the availability of such full snapshots.
