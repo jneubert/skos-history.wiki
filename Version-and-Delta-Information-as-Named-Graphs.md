@@ -3,10 +3,10 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 ### Basic concepts
 
 - The current version of the vocabulary is loaded as the default graph.
-- Each version of the vocabulary as a named graph.
+- Each version of the vocabulary is loaded as a named graph.
 - Deltas between the versions are computed based on files.
 - For each delta, the inserstions and deletions for this delta are loaded as separate named graphs.
-- For describing versions and deltas, a skos-history ontology (sh) is introduced.
+- For describing versions and deltas, a [skos-history ontology](https://github.com/jneubert/skos-history/blob/master/skos-history.ttl) (sh) is introduced.
 - The versions and deltas are interlinked as follows (TODO: improve notation):
   - {skos:Scheme} dcterms:hasVersion {sh:SchemeVersion}
   - {sh:SchemeVersion} dcterms:isVersionOf {skos:Scheme}
@@ -63,7 +63,7 @@ WHERE
 ORDER BY ?s
 ```
 
-### Endpoint for Experimenting
+### Public SPARQL Endpoint for Experimenting
 
 The above query should be executable through the **public example endpoint**
 
@@ -77,13 +77,15 @@ Further SPARQL queries are available at [here](https://github.com/jneubert/skos-
 
 ### Data Loading
 
-The bash script for loading the data and creating the interlinking triples according to the above description is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
+The bash script for loading the STW data and creating the interlinking triples according to the above description is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
 
 It's based on:
-- [Fuseki](http://jena.apache.org/documentation/serving_data/) from the Apache Jena project
+- [Fuseki](http://jena.apache.org/documentation/serving_data/), part of the Apache Jena project
 - [rdf.sh](https://github.com/seebi/rdf.sh) by Sebastian Tramp
-- [rapper](
+- [rapper](http://librdf.org/raptor/rapper.html) by Redland
+
+Please feel free to experiment. If not available locally, the STW data is downloaded automatically. It should be possible to adapt the script for other SKOS vocabularies - contributions much appreciated.
 
 ### Note:
 
-The method described here aims at versioned vocabularies. This includes vocabularies which are updated continuously (e.g., LCSH), *if* snapshots of the complete vocabulary can be taken and stored as file (e.g. every first of month), or are made available by the publisher (as it is the true for LCSH, too). It is not applicable to a continuous stream of vocabulary updates without the availability of such full snapshots.
+The method described here aims at versioned SKOS vocabularies. This includes vocabularies which are updated continuously (e.g., LCSH), *if* snapshots of the complete vocabulary can be taken and stored as file (e.g. every first of month), or are made available by the publisher (as it is the true for LCSH, too). It is not applicable to a continuous stream of vocabulary updates without the availability of such full snapshots.
