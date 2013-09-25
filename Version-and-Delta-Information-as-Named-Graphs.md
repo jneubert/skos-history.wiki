@@ -22,7 +22,7 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 This setup can be used to compute, for example, the inserted concepts for an upgrade from one version to another through a SPARQL query:
 
-```
+```yaml
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl:     <http://www.w3.org/2002/07/owl#>
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
