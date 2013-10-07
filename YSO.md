@@ -16,7 +16,7 @@ A SKOS-based knowledge base with some 26 000 concepts. It is thesaurus-like and 
 
 Commonly used properties (in the owl file)
 * subClassOf
- * in the OWL verlion subClassOf is semantically a mixture of BTG/NTG and BTI/NTI (due to the mix of classes and instances)
+ * in the OWL version subClassOf is semantically a mixture of BTG/NTG and BTI/NTI (due to the mix of classes and instances)
  * in the SKOS version these are breader/narrower, which then are semantically vaguer
 * prefLabel
 * altLabel, oldLabel
