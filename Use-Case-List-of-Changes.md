@@ -5,11 +5,11 @@ Some priority is mentioned but without discussion. Let's review.
 ## Resource Changes
 
 - Concept
-  - New Concept (concept in new version not in reference version)
-  - Deprecate Concept
+  - New Concept (concept in new version, not in reference version)
+  - Deprecated Concept (active concept in reference version, deprecated in new version)
     - Removed Concept (concept in reference version, not in new version)
 - Collection
-  - New Collection (collection in new version not in reference version)
+  - New Collection (collection in new version, not in reference version)
   - Removed Collection (collection in reference version, not in new version)
 - Compound equivalence (priority: optional) - Could be based on ordered list of split-NPT, PT1, PT2, ...
   - New Compound equivalence
@@ -19,19 +19,21 @@ Some priority is mentioned but without discussion. Let's review.
 
 It may be critical to differentiate relationships binding concepts (or collections) in one schema and relationships binding concepts and collections in different schema. (Cfr YSO case.)
 
-- Change semantic relation (BT, NT, matching)
+- Change semantic relation (BT, NT, RT, matching)
   - New Relation
   - Removed Relation
 - Change collection membership
   - New member
   - Removed member
   - Change member ordered list (low priority)
-- Add concept subordinate array
+- Add concept subordinate array _(What does "concept subordinate array" mean? Joachim)_
 - Remove concept subordinate array
 
 ##KOS changes
 
 ### Concept Changes
+
+_(perhaps these could be considered as resource changes (above) - Joachim)_
 
 - Merged Concepts
 - Split Concepts
