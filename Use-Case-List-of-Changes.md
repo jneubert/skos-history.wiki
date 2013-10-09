@@ -8,7 +8,7 @@ Some priority is mentioned but without discussion. Let's review.
   - New Concept (concept in new version, not in reference version)
   - Deprecated Concept (active concept in reference version, deprecated in new version)
     - Removed Concept (concept in reference version, not in new version)
-- Collection _(Do we have different version of a thesaurus which uses collections?)_
+- Collection _(Do we have different versions of a thesaurus which uses collections? - Joachim)_
   - New Collection (collection in new version, not in reference version)
   - Removed Collection (collection in reference version, not in new version)
 - Compound equivalence (priority: optional) - Could be based on ordered list of split-NPT, PT1, PT2, ...
