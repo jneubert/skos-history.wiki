@@ -9,6 +9,7 @@ Some priority is mentioned but without discussion. Let's review.
   - Deprecated Concept (active concept in reference version, deprecated in new version)
     - Removed Concept (concept in reference version, not in new version)
 - Collection _(Do we have different versions of a thesaurus which uses collections? - Joachim)_
+_(Thesaurus Array in new YSO? - Johan)_
   - New Collection (collection in new version, not in reference version)
   - Removed Collection (collection in reference version, not in new version)
 - Compound equivalence (priority: optional) - Could be based on ordered list of sequences.  Each sequence is an ordered list of labels: split-NPT, PT1, PT2, ...
