@@ -11,7 +11,7 @@ Some priority is mentioned but without discussion. Let's review.
 - Collection _(Do we have different versions of a thesaurus which uses collections? - Joachim)_
   - New Collection (collection in new version, not in reference version)
   - Removed Collection (collection in reference version, not in new version)
-- Compound equivalence (priority: optional) - Could be based on ordered list of split-NPT, PT1, PT2, ...
+- Compound equivalence (priority: optional) - Could be based on ordered list of sequences.  Each sequence is an ordered list of labels: split-NPT, PT1, PT2, ...
   - New Compound equivalence
   - Removed Compound equivalence
 
