@@ -47,6 +47,7 @@ Label changes are relative to concept. A label may be with or without URI (i.e. 
 - New Label
 - Removed Label
 - Changed Label (typical for prefLabel)
+- Changed Notation (in classifications)
 
 ### Label relationship changes (low priority)
 
