@@ -26,14 +26,15 @@ It may be critical to differentiate relationships binding concepts (or collectio
   - New member
   - Removed member
   - Change member ordered list (low priority)
-- Add concept subordinate array _(What does "concept subordinate array" mean? Joachim)_
-- Remove concept subordinate array
+- Add concept - subordinate array relationship
+- Remove concept - subordinate array relationship
 
 ##KOS changes
 
 ### Concept Changes
 
 _(perhaps these could be considered as resource changes (above) - Joachim)_
+_(Would be resource change but with "thesaurus-change" specific relationships for merge and split - Johan)_
 
 - Merged Concepts
 - Split Concepts
