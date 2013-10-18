@@ -1,3 +1,5 @@
+**Caveat: As discussed in [issue #5](https://github.com/jneubert/skos-history/issues/5), the approach described below does not work unmodified in SPARQL implementations (e.g., Sesame or Virtuoso) which consider the default graph the union of all named graphs.**
+
 ### Basic concepts
 
 The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
