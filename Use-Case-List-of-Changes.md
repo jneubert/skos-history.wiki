@@ -54,6 +54,7 @@ Label changes are relative to concept. A label may be with or without URI (i.e. 
 - Removed Label
 - Changed Label (typical for prefLabel)
 - Changed Notation (in classifications)
+- Moved altLabel (from one concept to another - this may indicate some kind concept drift, or concept split if the latter is a new concept)
 
 ### Label relationship changes (low priority)
 
