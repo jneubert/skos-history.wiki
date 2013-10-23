@@ -1,3 +1,5 @@
+(derived from [#2](https://github.com/jneubert/skos-history/issues/2))
+
 The use cases for this project are
 
 * support human indexers in adapting to the new version (the classical use case)
