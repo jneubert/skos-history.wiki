@@ -1,17 +1,12 @@
-**Caveat: As discussed in [issue #5](https://github.com/jneubert/skos-history/issues/5), the approach described below does not work unmodified in SPARQL implementations (e.g., Sesame or Virtuoso) which consider the default graph the union of all named graphs.**
-
 ### Basic concepts
 
 The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
-- The current version of the vocabulary is loaded as the default graph.
 - Each version of the vocabulary is loaded as a named graph.
 - Deltas between the versions are computed based on sorted ntriples files (ignoring blank nodes, which should not be essential to SKOS vocabularies).
 - For each delta, the inserstions and deletions for this delta are loaded as separate named graphs.
-- A [skos-history ontology](https://github.com/jneubert/skos-history/blob/master/skos-history.ttl) (sh) is introduced for describing versions and deltas.
-- The versions and deltas are interlinked as follows: (TODO: improve notation)
-  - {skos:Scheme} dcterms:hasVersion {sh:SchemeVersion}
-  - {sh:SchemeVersion} dcterms:isVersionOf {skos:Scheme}
+- A [skos-history ontology (sh:)](http://github.com/jneubert/skos-history/blob/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://raw.github.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl#) is used for describing the versions themselves.
+- The versions and deltas are interlinked as follows (within each version graph): (TODO: improve notation)
   - {sh:SchemeVersion} sh:hasDelta {sh:SchemeDelta}
   - {sh:SchemeDelta} sh:deltaFrom {sh:SchemeVersion}
   - {sh:SchemeDelta} sh:deltaTo {sh:SchemeVersion}
@@ -19,6 +14,13 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
   - {sh:SchemeDeltaDeletions} dcterms:isPartOf {sh:SchemeDelta}
   - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaInsertions} 
   - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaDeletions}
+  - {skos:Scheme}  dsv:hasVersionRecord {dsv:VersionHistoryRecord}
+- A version history graph provides additional information about the available versions and particularly points to the current version:
+  - {dsv:VersionHistorySet} dsv:currentVersionRecord {dsv:VersionHistoryRecord}
+  - and for each version history record:
+    - {dsv:VersionHistoryRecord} dsv:hasVersionHistorySet {dsv:VersionHistorySet}
+    - {dsv:VersionHistoryRecord} dsv:isVersionRecordOf {sh:SchemeVersion}
+    - {dsv:VersionHistoryRecord} dc:date ... ; dc:identifier ...
 
 These concepts are implemented in the examples below.
 
@@ -30,7 +32,7 @@ An RDF dataset as described above can be used to compute, for example, the inser
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX owl:     <http://www.w3.org/2002/07/owl#>
 PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX sh:      <http://raw.github.com/jneubert/skos-history/master/skos-history.ttl/>
+PREFIX sh:      <https://raw.github.com/jneubert/skos-history/master/skos-history.ttl/>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
 
 # identify concepts inserted with a certain version
