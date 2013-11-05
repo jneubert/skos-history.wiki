@@ -4,7 +4,8 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 - Each version of the vocabulary is loaded as a named graph.
 - Deltas between the versions are computed based on sorted ntriples files (ignoring blank nodes, which should not be essential to SKOS vocabularies).
-- For each delta, the inserstions and deletions for this delta are loaded as separate named graphs.
+- For each delta, the insertions and deletions for this delta are loaded as separate named graphs.
+- The default graph, which by some sparql implementations is exposed as a superset of all named graphs, has to be ignored in this approach.
 - A [skos-history ontology (sh:)](http://github.com/jneubert/skos-history/blob/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://raw.github.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl#) is used for describing the versions themselves.
 - The versions and deltas are interlinked as follows (within each version graph): (TODO: improve notation)
   - {sh:SchemeVersion} sh:hasDelta {sh:SchemeDelta}
@@ -86,7 +87,7 @@ Further SPARQL queries are available at [here](https://github.com/jneubert/skos-
 The bash script for loading the STW data and creating the interlinking triples according to the above concepts is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
 
 It's based on:
-- [Fuseki](http://jena.apache.org/documentation/serving_data/), part of the Apache Jena project
+- A SPARQL 1.1 compliant implementation (such as [Fuseki](http://jena.apache.org/documentation/serving_data/))
 - [rdf.sh](https://github.com/seebi/rdf.sh), by Sebastian Tramp
 - [rapper](http://librdf.org/raptor/rapper.html), by Redland
 
