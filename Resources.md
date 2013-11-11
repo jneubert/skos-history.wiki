@@ -11,5 +11,5 @@
 ### Github
 
 * [Tutorial: How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
-* [The Basics of Collaborating on Github](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
+* [The Basics of Collaborating on Github](http://johnwritecode.com/the-basics-of-collaborating-on-github/)
 * [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown)
