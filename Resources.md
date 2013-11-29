@@ -18,6 +18,7 @@
 
 * [ReSpec (W3C)](http://www.w3.org/respec/), prior version (?): [ReSpec.js — W3C Specification Writing Tool](http://imageweb.zoo.ox.ac.uk/pub/2011/provenance/ReSpec/documentation.html)
 * [Jakob Voß: Creating specifications with makespec](http://jakobib.github.io/makespec/makespec.html), based on [Pandoc](http://johnmacfarlane.net/pandoc) 
+
 ### Github
 
 * [Tutorial: How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
