@@ -5,14 +5,14 @@
 ### Relevant Standards
 
 * [Describing Linked Datasets with the VoID Vocabulary](http://www.w3.org/TR/void/)
-** [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
+  * [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
 * [SPARQL 1.1 Service Description](http://www.w3.org/TR/sparql11-service-description/)
 
 ### Application Profiles
 
 * [Guidelines for Dublin Core Application Profiles](http://dublincore.org/documents/profile-guidelines/)
 * [Providing machine-readable application profiles with OAI-ORE](https://wiki1.hbz-nrw.de/display/SEM/2013/11/13/Providing+machine-readable+application+profiles+with+OAI-ORE)
-* [Asset Description Metadata Schema (ADMS)](http://www.w3.org/TR/vocab-adms/) - Example
+* [Asset Description Metadata Schema (ADMS)](http://www.w3.org/TR/vocab-adms/) (Example)
 
 ### Documentation Tools
 
