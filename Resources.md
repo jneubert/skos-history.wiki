@@ -12,13 +12,12 @@
 
 * [Guidelines for Dublin Core Application Profiles](http://dublincore.org/documents/profile-guidelines/)
 * [Providing machine-readable application profiles with OAI-ORE](https://wiki1.hbz-nrw.de/display/SEM/2013/11/13/Providing+machine-readable+application+profiles+with+OAI-ORE)
-* [Asset Description Metadata Schema (Example)](http://www.w3.org/TR/vocab-adms/)
+* [Asset Description Metadata Schema (ADMS)](http://www.w3.org/TR/vocab-adms/) - Example
 
 ### Documentation Tools
 
 * [ReSpec (W3C)](http://www.w3.org/respec/), prior version (?): [ReSpec.js — W3C Specification Writing Tool](http://imageweb.zoo.ox.ac.uk/pub/2011/provenance/ReSpec/documentation.html)
-* [Jakob Voß: Creating specifications with makespec](http://jakobib.github.io/makespec/makespec.html), [Pandoc](http://johnmacfarlane.net/pandoc) based
-
+* [Jakob Voß: Creating specifications with makespec](http://jakobib.github.io/makespec/makespec.html), based on [Pandoc](http://johnmacfarlane.net/pandoc) 
 ### Github
 
 * [Tutorial: How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
