@@ -15,7 +15,7 @@ Two general requirements:
   - Deprecated Concept (active concept in reference version, deprecated in new version) (priority: high)
     - Removed Concept (concept in reference version, not in new version) (priority: high)
 - Collection _(Do we have different versions of a thesaurus which uses collections? - Joachim)_
-_(Thesaurus Array in new YSO? - Johan)_
+_(Thesaurus Array in new YSO? - Johan)_ _(@Sini: Could you check for YSO? - Joachim)_
   - New Collection (collection in new version, not in reference version)
   - Removed Collection (collection in reference version, not in new version)
 - Compound equivalence (priority: optional) - Could be based on ordered list of sequences.  Each sequence is an ordered list of labels: split-NPT, PT1, PT2, ...
@@ -58,7 +58,7 @@ Label changes are relative to concept. A label may be with or without URI (i.e. 
 
 ### Label relationship changes (low priority)
 
-_@Johan: Could you give an example of this?_
+_@Johan: Could you give an example of this? - Joachim_
 
 - New Label relationship
 - Removed label relationship
