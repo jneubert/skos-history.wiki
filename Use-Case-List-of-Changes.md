@@ -11,9 +11,9 @@ Two general requirements:
 ## Resource Changes
 
 - Concept
-  - New Concept (concept in new version, not in reference version)
-  - Deprecated Concept (active concept in reference version, deprecated in new version)
-    - Removed Concept (concept in reference version, not in new version)
+  - New Concept (concept in new version, not in reference version) (priority: high)
+  - Deprecated Concept (active concept in reference version, deprecated in new version) (priority: high)
+    - Removed Concept (concept in reference version, not in new version) (priority: high)
 - Collection _(Do we have different versions of a thesaurus which uses collections? - Joachim)_
 _(Thesaurus Array in new YSO? - Johan)_
   - New Collection (collection in new version, not in reference version)
@@ -50,10 +50,10 @@ _(Would be resource change but with "thesaurus-change" specific relationships fo
 
 Label changes are relative to concept. A label may be with or without URI (i.e. skos or skos-xl).
 
-- New Label
-- Removed Label
-- Changed Label (typical for prefLabel)
-- Changed Notation (in classifications)
+- New Label (priority: high)
+- Removed Label (priority: high)
+- Changed Label (typical for prefLabel) (priority: high)
+- Changed Notation (in classifications) (priority: high)
 - Moved altLabel (from one concept to another - this may indicate some kind concept drift, or concept split if the latter is a new concept)
 
 ### Label relationship changes (low priority)
