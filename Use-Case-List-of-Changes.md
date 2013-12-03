@@ -48,7 +48,7 @@ _(Would be resource change but with "thesaurus-change" specific relationships fo
 
 ### Label Change
 
-Label changes are relative to concept. A label may be with or without URI (i.e. skos or skos-xl).
+Label changes are relative to concept. A label may be with or without URI (i.e. skos or skos-xl). _Should label changes be grouped by language?_
 
 - New Label (priority: high)
 - Removed Label (priority: high)
@@ -57,6 +57,8 @@ Label changes are relative to concept. A label may be with or without URI (i.e. 
 - Moved altLabel (from one concept to another - this may indicate some kind concept drift, or concept split if the latter is a new concept)
 
 ### Label relationship changes (low priority)
+
+_@Johan: Could you give an example of this?_
 
 - New Label relationship
 - Removed label relationship
