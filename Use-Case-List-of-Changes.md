@@ -62,3 +62,11 @@ _@Johan: Could you give an example of this? - Joachim_
 
 - New Label relationship
 - Removed label relationship
+
+## Note changes
+
+_Is maybe of low priority, because, in my experience, scope and history notes do not change that much over time. However, if they do, it could be very helpful to have some word-level highlighting of what has changed._
+
+- New Scope/History/Editorial Note
+- Changed Scope/History/Editorial Note (may be quite impossible to state when notes are plain literals)
+- Removed Scope/History/Editorial Note
