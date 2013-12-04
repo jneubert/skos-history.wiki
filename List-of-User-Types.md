@@ -42,6 +42,11 @@ In some cases, however, human judgement is required for re-indexing:
 * new concepts, for which items may already exist in the collection
 
 
+# Human Maintainer of a Vocabulary
+
+A drill-down to some part of the vocabulary, possibly accross multiple versions, and a drill-down to the history of a single concept (in all known versions) could be helpful.
+
+
 # Human Maintainer of a Vocabulary Mapping
 
 Not all of the changes in the changed vocabulary are interesting for the mapping maintainer.
