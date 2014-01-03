@@ -1,15 +1,27 @@
 ### Related Work
 
-[W3C SKOS Wiki Page on Concept Evolution](http://www.w3.org/2001/sw/wiki/SKOS/Issues/ConceptEvolution)
+* [W3C SKOS Wiki Page on Concept Evolution](http://www.w3.org/2001/sw/wiki/SKOS/Issues/ConceptEvolution)
 
 ### Relevant Standards
 
 * [Describing Linked Datasets with the VoID Vocabulary](http://www.w3.org/TR/void/)
-** [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
+  * [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
 * [SPARQL 1.1 Service Description](http://www.w3.org/TR/sparql11-service-description/)
+* [RDF 1.1: On Semantics of RDF Datasets](http://www.w3.org/TR/rdf11-datasets/) (W3C Working Draft)
+
+### Application Profiles
+
+* [Guidelines for Dublin Core Application Profiles](http://dublincore.org/documents/profile-guidelines/)
+* [Providing machine-readable application profiles with OAI-ORE](https://wiki1.hbz-nrw.de/display/SEM/2013/11/13/Providing+machine-readable+application+profiles+with+OAI-ORE)
+* [Asset Description Metadata Schema (ADMS)](http://www.w3.org/TR/vocab-adms/) (Example)
+
+### Documentation Tools
+
+* [ReSpec (W3C)](http://www.w3.org/respec/), prior version (?): [ReSpec.js — W3C Specification Writing Tool](http://imageweb.zoo.ox.ac.uk/pub/2011/provenance/ReSpec/documentation.html)
+* [Jakob Voß: Creating specifications with makespec](http://jakobib.github.io/makespec/makespec.html), based on [Pandoc](http://johnmacfarlane.net/pandoc) 
 
 ### Github
 
 * [Tutorial: How to Collaborate On GitHub](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
-* [The Basics of Collaborating on Github](http://net.tutsplus.com/tutorials/tools-and-tips/how-to-collaborate-on-github/)
+* [The Basics of Collaborating on Github](http://johnwritecode.com/the-basics-of-collaborating-on-github/)
 * [GitHub Flavored Markdown](https://help.github.com/articles/github-flavored-markdown)
