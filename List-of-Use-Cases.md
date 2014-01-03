@@ -3,7 +3,7 @@
 The use cases for this project are
 
 * support human indexers in adapting to the new version (the classical use case)
-* support human indexer (and supporting applications) in re-indexing large sets
+* support human indexers (and supporting applications) in re-indexing large sets
 * support human maintainers of vocabulary mappings
   * upper level ontology vs. domain ontology (see Sini's MUTU paper)
   * two vocabularies w/o a hierarchical relation
@@ -14,7 +14,7 @@ The use cases for this project are
 Below there is more information about the use cases' assumptions, requirements, wishes and special notes.
 
 
-# Human Indexer Adapting to the New Version
+# Adaption of Subject Indexing to a New Version
 
 Background/Situation
 * (Human) indexers need to know what changes has been done between the versions
@@ -26,9 +26,9 @@ Challenges:
 * how to visualize if a bunch of changes has been happened near to each other (= the changes might be connected)
 
 
-# Human Indexer (supported by applications) Re-indexing Large Sets of Already Indexed Items
+# Re-indexing Large Sets of Already Indexed Items
 
-_Description to be added_
+With the publication of a new version, existing indexed collections may get partially out of sync with the vocabulary. Therefore, changes in the vocabluary need to be applied to already indexed collections.
 
 Re-indexing can be done automatically in some cases:
 
@@ -42,12 +42,12 @@ In some cases, however, human judgement is required for re-indexing:
 * new concepts, for which items may already exist in the collection
 
 
-# Human Maintainer of a Vocabulary
+# Maintanance of a Vocabulary
 
 A drill-down to some part of the vocabulary, possibly accross multiple versions, and a drill-down to the history of a single concept (in all known versions) could be helpful.
 
 
-# Human Maintainer of a Vocabulary Mapping
+# Maintenance of a Vocabulary Mapping
 
 Not all of the changes in the changed vocabulary are interesting for the mapping maintainer.
 
@@ -79,14 +79,24 @@ _write about the interestingness of changes_
 
 ## Any two linked vocabularies
 
+_Rough thoughts_
 
-# Human Maintainer of a Derived Vocabulary
+* Vocabularies from different domains may partly overlap, so for a majority of concepts from both vocabularies no mappings may exist.
+* With any new version of one of the vocabularies, this _may_ be reconsidered (newly introduced concepts may match existing ones in the other vocabulary, newly introduced altLabels may expose matching concepts).
+* Maintenance cycles for mappings are often quite different from vocabulary version lifecycles.
+* It is desirable to identify a subset of change types which can be applied automatically to mappings.
+
+
+# Maintenance of a Derived Vocabulary
 
 Sometimes an organisation makes use of some subset of a vocabluary maintained by another body, for the special purposes of the organisation. To adapt better to these purposes, the original vocabulary is changed or extended (e.g., with changed skos:prefLabels, or with specialized sub-concepts). We consider this a derived vocabulary (and not a version of the original vocabulary). Maintainers of such vocabularies may want to re-align the derived vocabulary with new versions of the original one. As this normally don't happen with each new version of the original vocabulary, deltas from the "branching point", which may span multiple versions, would be desirable. Additionally, it would be helpfull if a list of changes could be restricted to some subject area.
 
 
 # Vocabulary-based Automatic Indexing
 
+_Depends of course strongly on the approach and software interfaces of the automatic indexing software. If not somebody knowledgable in this domain steps in, we should just presume that a generic unambiguous and machine-readable format should be helpful for this use case._
+
 
 # Mapped vocabulary based (federated) Search
 
+_Same as above._
