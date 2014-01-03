@@ -7,6 +7,7 @@
 * [Describing Linked Datasets with the VoID Vocabulary](http://www.w3.org/TR/void/)
   * [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
 * [SPARQL 1.1 Service Description](http://www.w3.org/TR/sparql11-service-description/)
+* [RDF 1.1: On Semantics of RDF Datasets](http://www.w3.org/TR/rdf11-datasets/) (W3C Working Draft)
 
 ### Application Profiles
 
