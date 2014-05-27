@@ -13,6 +13,7 @@
 ### Application Profiles
 
 * [Guidelines for Dublin Core Application Profiles](http://dublincore.org/documents/profile-guidelines/)
+* [RDF application profiles](http://wiki.dublincore.org/index.php/RDF_Application_Profiles) (DCMI Task Group)
 * [Providing machine-readable application profiles with OAI-ORE](https://wiki1.hbz-nrw.de/display/SEM/2013/11/13/Providing+machine-readable+application+profiles+with+OAI-ORE)
 * [Asset Description Metadata Schema (ADMS)](http://www.w3.org/TR/vocab-adms/) (Example)
 
