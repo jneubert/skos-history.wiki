@@ -9,6 +9,7 @@
 * [SPARQL 1.1 Service Description](http://www.w3.org/TR/sparql11-service-description/)
 * [RDF 1.1: On Semantics of RDF Datasets](http://www.w3.org/TR/rdf11-datasets/) (W3C Working Draft)
 * [VANN: A vocabulary for annotating vocabulary descriptions](http://vocab.org/vann/)
+* [RDF Patch – Describing Changes to an RDF Dataset](http://afs.github.io/rdf-patch/)
 
 ### Application Profiles
 
