@@ -1,3 +1,5 @@
+_(This page is slightly outdated and does not yet reflect the use of the [Dataset Versioning](http://purl.org/iso25964/DataSet/Versioning#) ontology in the example dataset and code.)_
+
 ### Basic concepts
 
 The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
