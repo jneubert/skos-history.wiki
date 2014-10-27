@@ -4,6 +4,8 @@
 
 ### Relevant Standards and Ontologies
 
+* [ISO 25964 data model](http://www.niso.org/schemas/iso25964/Model_2011-06-02.jpg)
+* [Correspondence between ISO 25964 and SKOS/SKOS‐XL Models](http://www.niso.org/apps/group_public/download.php/12351/Correspondence%20ISO25964-SKOSXL-MADS-2013-12-11.pdf)
 * [Describing Linked Datasets with the VoID Vocabulary](http://www.w3.org/TR/void/)
   * [void-impl (Project page and issue queue)](https://code.google.com/p/void-impl/)
 * [SPARQL 1.1 Service Description](http://www.w3.org/TR/sparql11-service-description/)
