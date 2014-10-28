@@ -1,5 +1,3 @@
-_(This page is slightly outdated and does not yet reflect the use of the [Dataset Versioning](http://purl.org/iso25964/DataSet/Versioning#) ontology in the example dataset and code.)_
-
 ### Basic concepts
 
 The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
@@ -8,22 +6,25 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 - Deltas between the versions are computed based on sorted ntriples files (ignoring blank nodes, which should not be essential to SKOS vocabularies).
 - For each delta, the insertions and deletions for this delta are loaded as separate named graphs.
 - The default graph, which by some sparql implementations is exposed as a superset of all named graphs, has to be ignored in this approach.
-- A [skos-history ontology (sh:)](http://github.com/jneubert/skos-history/blob/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://raw.github.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl#) is used for describing the versions themselves.
+- A [skos-history ontology (sh:)](http://www.essepuntato.it/lode/owlapi/http://rdf-translator.appspot.com/convert/n3/xml/http://raw.github.com/jneubert/skos-history/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://www.essepuntato.it/lode/owlapi/https://raw.githubusercontent.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl) is used for describing the versions themselves.
 - The versions and deltas are interlinked as follows (within each version graph): (TODO: improve notation)
-  - {sh:SchemeVersion} sh:hasDelta {sh:SchemeDelta}
-  - {sh:SchemeDelta} sh:deltaFrom {sh:SchemeVersion}
-  - {sh:SchemeDelta} sh:deltaTo {sh:SchemeVersion}
-  - {sh:SchemeDeltaInsertions} dcterms:isPartOf {sh:SchemeDelta}
-  - {sh:SchemeDeltaDeletions} dcterms:isPartOf {sh:SchemeDelta}
-  - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaInsertions} 
+  - {dsv:VersionHistoryRecord} sh:hasDelta {sh:SchemeDelta}
+  - {sh:SchemeDelta} sh:deltaFrom {dsv:VersionHistoryRecord}
+  - {sh:SchemeDelta} sh:deltaTo {dsv:VersionHistoryRecord}
+  - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaInsertions}
   - {sh:SchemeDelta} dcterms:hasPart {sh:SchemeDeltaDeletions}
-  - {skos:Scheme}  dsv:hasVersionRecord {dsv:VersionHistoryRecord}
+  - {sh:SchemeDeltaInsertions} dcterms:isPartOf {sh:SchemeDelta}
+  - {sh:SchemeDeltaInsertions} sh:usingNamedGraph {sd:NamedGraph}
+  - {sh:SchemeDeltaDeletions} dcterms:isPartOf {sh:SchemeDelta}
+  - {sh:SchemeDeltaDeletions} sh:usingNamedGraph {sd:NamedGraph}
 - A version history graph provides additional information about the available versions and particularly points to the current version:
   - {dsv:VersionHistorySet} dsv:currentVersionRecord {dsv:VersionHistoryRecord}
+  - {dsv:VersionHistorySet} void:sparqlEndpoint <endpointURI>
   - and for each version history record:
     - {dsv:VersionHistoryRecord} dsv:hasVersionHistorySet {dsv:VersionHistorySet}
-    - {dsv:VersionHistoryRecord} dsv:isVersionRecordOf {sh:SchemeVersion}
+    - {dsv:VersionHistoryRecord} dsv:isVersionRecordOf {dcterms:PhysicalResource}
     - {dsv:VersionHistoryRecord} dc:date ... ; dc:identifier ...
+    - {dsv:VersionHistoryRecord} sh:usingNamedGraph {sd:NamedGraph}
 
 These concepts are implemented in the examples below.
 
