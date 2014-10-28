@@ -30,47 +30,57 @@ These concepts are implemented in the examples below.
 
 ### Example Query
 
-An RDF dataset as described above can be used to compute, for example, the inserted concepts for an upgrade from one version to another through a SPARQL query:
+An RDF dataset as described above can be used to compute, for example, the inserted concepts for the current version through a SPARQL query:
 
 ```perl
-PREFIX dcterms: <http://purl.org/dc/terms/>
-PREFIX owl:     <http://www.w3.org/2002/07/owl#>
-PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX sh:      <https://raw.github.com/jneubert/skos-history/master/skos-history.ttl/>
-PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX  dcterms: <http://purl.org/dc/terms/>
+PREFIX  dsv:  <http://purl.org/iso25964/DataSet/Versioning#>
+PREFIX  sd:   <http://www.w3.org/ns/sparql-service-description#>
+PREFIX  sh:   <http://raw.github.com/jneubert/skos-history/master/skos-history.ttl/>
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX  xhv:  <http://www.w3.org/1999/xhtml/vocab#>
 
 # identify concepts inserted with a certain version
 
 SELECT  ?concept ?prefLabel
 WHERE
-  {
-    # fixed version, will be parameter or current version
-    BIND(<http://zbw.eu/stw/version/8.10> AS ?version)
-
-    GRAPH ?version
+  { 
+    GRAPH ?versionHistoryGraph
       {
-        # this assumes that only one delta to a prior version exists
-        # (not multiple, overlapping deltas!)
-        ?delta sh:deltaTo ?version .
+        # use the current version as default
+        ?versionset dsv:currentVersionRecord ?currentVHR .
+        ?currentVHR sh:hasDelta ?delta .
+
+        # get the delta to the previous version
+        ?currentVHR xhv:prev ?previousVHR .
+        ?delta sh:deltaTo ?currentVHR .
+        ?delta sh:deltaFrom ?previousVHR .
 
         # identify insertions and deletions parts/graphs
         ?delta dcterms:hasPart ?insertions .
-        ?insertions rdf:type sh:SchemeDeltaInsertions .
+        ?insertions a sh:SchemeDeltaInsertions .
+        ?insertions sh:usingNamedGraph/sd:name ?insertionsGraph .
         ?delta dcterms:hasPart ?deletions .
-        ?deletions rdf:type sh:SchemeDeltaDeletions
-
-        # for each inserted concept, a (newly inserted) prefLabel must exist ...
-        GRAPH ?insertions
-          { ?concept skos:prefLabel ?prefLabel }
-
-
-        # ... without any prefLabel deleted for this concept
-        FILTER NOT EXISTS {GRAPH ?deletions
-            { ?concept skos:prefLabel [] }
-        }
+        ?deletions a sh:SchemeDeltaDeletions .
+        ?deletions sh:usingNamedGraph/sd:name ?deletionsGraph .
       }
+
+    # for each inserted concept, a (newly inserted) prefLabel must exist ...
+    GRAPH ?insertionsGraph
+      { ?concept skos:prefLabel ?prefLabel }
+
+    # ... without any prefLabel deleted for this concept
+    FILTER NOT EXISTS { GRAPH ?deletionsGraph
+        { ?concept skos:prefLabel [] }
+    }
+
+    # restrict output to a certain language
+    FILTER ( lang(?prefLabel) = 'en' )
   }
 ORDER BY ?concept
+
+# parameters
+VALUES ?versionHistoryGraph { <http://zbw.eu/stw/version> }
 ```
 
 ### Public SPARQL Endpoint for Experimenting
