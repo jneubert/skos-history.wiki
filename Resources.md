@@ -1,3 +1,7 @@
+### Publications
+
+* [KOS evolution in Linked Data](http://swib.org/swib14/slides/neubert_swib14_16.pdf) (Talk at SWIB14, Bonn)
+
 ### Related Work
 
 * [W3C SKOS Wiki Page on Concept Evolution](http://www.w3.org/2001/sw/wiki/SKOS/Issues/ConceptEvolution)
