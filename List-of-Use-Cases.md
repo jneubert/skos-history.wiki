@@ -46,6 +46,8 @@ In some cases, however, human judgement is required for re-indexing:
 
 A drill-down to some part of the vocabulary, possibly accross multiple versions, and a drill-down to the history of a single concept (in all known versions) could be helpful.
 
+The vocabulary developers need to know that they have gone through all of the changes and be able to keep track of their progress in viewing change lists.
+
 
 # Maintenance of a Vocabulary Mapping
 
