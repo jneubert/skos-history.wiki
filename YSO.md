@@ -3,13 +3,12 @@
 ##Browsing
 
 Try to search for "cat" in YSO
-* ONKI3: [http://onki.fi/en/browser/overview/yso](http://onki.fi/en/browser/overview/yso)
-* ONKI Light (prototype): [http://kansalliskirjasto.onki.fi/yso/en/](http://kansalliskirjasto.onki.fi/yso/en/)
+* Finto: http://finto.fi/yso/en/
 
-##Download
+##Download in SKOS
 
-* [OWL version](http://onki.fi/en/browser/downloadfile/yso?o=http%3A%2F%2Fwww.yso.fi%2Fonto%2Fyso&f=yso%2FysoJulkaisuversio.owl)
-* [SKOS](http://onki.fi/en/browser/downloadfile/yso?o=http%3A%2F%2Fwww.yso.fi%2Fonto%2Fyso&f=yso%2FysoJulkaisuversio-skos.rdf)
+* [YSO RDF/XML](http://finto.fi/rest/v1/yso/data?format=application/rdf%2Bxml)
+* [YSO Turtle](http://finto.fi/rest/v1/yso/data?format=text/turtle)
 
 #Info
 A SKOS-based knowledge base with some 26 000 concepts. It is thesaurus-like and contains both "classes" (e.g. comets) and "instances" (e.g. Halley's Comet). Unfortunately these are not separated from each other at all.
