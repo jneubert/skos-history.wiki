@@ -1,6 +1,7 @@
 ### Publications
 
-* [KOS evolution in Linked Data](http://swib.org/swib14/slides/neubert_swib14_16.pdf) (Talk at SWIB14, Bonn)
+* [Leveraging SKOS to trace the overhaul of the STW Thesaurus for Economics](http://hdl.handle.net/11108/203) (Paper DC-2015, Sao Paulo)
+* [KOS evolution in Linked Data](http://swib.org/swib14/slides/neubert_swib14_16.pdf) (Presentation SWIB14, Bonn)
 
 ### Related Work
 
