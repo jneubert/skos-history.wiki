@@ -16,14 +16,17 @@
   - Compound equivalence
 
 - Finnish General Thesaurus YSA
+  - used as source material for concepts and Finnish labels, notes etc. for YSO
   - Traditional thesaurus structure, plain SKOS
   - dct:created and dct:modified timestamps for every concept
+  - thematic groups expressed using SKOS Collections, e.g. "22 Maatalous. Maanviljely. Puutarhanhoito. Kotieläintalous" (English translation: "22 Agriculture. Farming. Horticulture. Animal Husbandry")
   - some predecessor/successor links between concepts expressed using [RDA Unconstrained](http://www.rdaregistry.info/Elements/u/) properties
   - Finnish language labels only
   - SKOS mapping links to Allärs and (in recent versions) YSO
 
 - Allärs
-  - Swedish language counterpart of YSA, almost 1:1 equivalence (there are a few exceptions)
-  - same structure as YSA
+  - used as source material for Swedish labels, notes etc. for YSO
+  - Swedish language counterpart of YSA, almost 1:1 equivalence (there are a few exceptions where there is a language/culture mismatch)
+  - same structure as YSA, including timestamps, thematic groups, predecessor/successor links
   - SKOS mapping links to YSA and (in recent versions) YSO
 
