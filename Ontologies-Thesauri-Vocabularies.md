@@ -15,3 +15,15 @@
   - SKOS-XL
   - Compound equivalence
 
+- Finnish General Thesaurus YSA
+  - Traditional thesaurus structure, plain SKOS
+  - dct:created and dct:modified timestamps for every concept
+  - some predecessor/successor links between concepts expressed using [RDA Unconstrained](http://www.rdaregistry.info/Elements/u/) properties
+  - Finnish language labels only
+  - SKOS mapping links to Allärs and (in recent versions) YSO
+
+- Allärs
+  - Swedish language counterpart of YSA, almost 1:1 equivalence (there are a few exceptions)
+  - same structure as YSA
+  - SKOS mapping links to YSA and (in recent versions) YSO
+
