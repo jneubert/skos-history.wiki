@@ -25,7 +25,7 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 (The terms in curly braces denote an instance of the according class). These concepts are illustrated here
 
-[[./images/skos-history3.png]]
+[[https://github.com/jneubert/skos-history/wiki/images/skos-history3.png]]
 
 and are implemented in the examples below.
 
