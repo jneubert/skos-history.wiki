@@ -27,11 +27,11 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
 (The terms in curly braces denote an instance of the according class).
 
-These concepts are illustrated here:
+These concepts are depicted here:
 
 [[https://github.com/jneubert/skos-history/wiki/images/skos-history3.png]]
 
-They are implemented in the examples below.
+They are implemented in the examples below. The data structures of the version history graph can be created using a data loading script. For more on that, see the [[Tutorial]].
 
 
 ### Example Query
@@ -89,6 +89,7 @@ WHERE
 ORDER BY ?concept
 ```
 
+
 ### Public SPARQL Endpoint for Experimenting
 
 The above query should be executable through the example endpoint
@@ -97,20 +98,11 @@ The above query should be executable through the example endpoint
 
 which contains the published SKOS versions of [STW Thesaurus for Economics](http://zbw.eu/stw). A HTML [form for query input](http://zbw.eu/beta/sparql/stwv.html) is available. The endpoint is driven by (and the code published here was tested against) a Jena Fueseki 2 server. The code should be executable against other SPARQL 1.1 compliant servers. 
 
+
 ### More Queries
 
-Further SPARQL queries are available at [here](https://github.com/jneubert/skos-history/tree/master/sparql) - contributions are welcome!
+Further SPARQL queries are available at [here](https://github.com/jneubert/skos-history/tree/master/sparql) and [here (STW specific queries)](https://github.com/jneubert/skos-history/tree/master/sparql/stw)  - contributions are welcome!
 
-### Data Loading
-
-The bash script for loading the STW data and creating the interlinking triples according to the above concepts is available as [load_stw_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_stw_versions.sh). 
-
-It's based on:
-- A SPARQL 1.1 compliant implementation (such as [Fuseki](http://jena.apache.org/documentation/serving_data/))
-- [rdf.sh](https://github.com/seebi/rdf.sh), by Sebastian Tramp
-- [rapper](http://librdf.org/raptor/rapper.html), by Redland
-
-Please feel free to experiment. If not available locally, the STW data is downloaded automatically. It should be possible to adapt the script for other SKOS vocabularies - contributions much appreciated.
 
 ### Note
 
