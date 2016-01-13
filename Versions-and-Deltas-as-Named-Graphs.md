@@ -2,7 +2,7 @@
 
 The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
 
-- Each version of the vocabulary is loaded as a named graph. (The default graph, which by some SPARQL implementations is exposed as a superset of all named graphs, is used only for placing a SPARQL service description.)
+- Each version of the vocabulary is loaded as a named graph. (The default graph, which by some SPARQL implementations is exposed as a superset including all named graphs, is used only for placing a SPARQL service description.)
 - Deltas between the versions are computed via two SPARQL MINUS operations (ignoring blank nodes, which should not be essential to SKOS vocabularies). The resulting insertions and deletions triples for the delta are loaded as separate additional named graphs.
 - A [skos-history ontology (sh:)](http://www.essepuntato.it/lode/owlapi/http://rdf-translator.appspot.com/convert/n3/xml/http://raw.github.com/jneubert/skos-history/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://www.essepuntato.it/lode/owlapi/https://raw.githubusercontent.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl) (by Johan De Smedt) is used for describing the versions themselves. The versions and deltas are interlinked as follows (within a separate version history graph, which in particular points to the current version):
   - {dsv:VersionHistorySet} dsv:currentVersionRecord {dsv:VersionHistoryRecord}

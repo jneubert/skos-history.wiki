@@ -1,6 +1,6 @@
 This Tutorial is intended for you, if you want to compare two or more versions of a SKOS vocabulary - may be as the publisher of this vocabulary, or as an independent user of it. This includes creating a "version store" which can be queried by [SPARQL](https://en.wikipedia.org/wiki/SPARQL).
 
-If you just want to learn about the skos history approach and experiment with queries on version differences, you may use the [public SPARQL endpoint with a pre-loaded version store](https://github.com/jneubert/skos-history/wiki/Versions-and-Deltas-as-Named-Graphs#public-sparql-endpoint-for-experimenting) and according [Versions-and-Deltas-as-Named-Graphs#more-queries).
+If you just want to learn about the skos history approach and experiment with queries on version differences, you may use the [public SPARQL endpoint with a pre-loaded version store](https://github.com/jneubert/skos-history/wiki/Versions-and-Deltas-as-Named-Graphs#public-sparql-endpoint-for-experimenting) and according [queries|Versions-and-Deltas-as-Named-Graphs#more-queries]).
 
 
 ## Requirements
