@@ -15,7 +15,7 @@ If you just want to learn about the skos-history approach and experiment with qu
 
 The steps to set up a SPARQL triple store for a dataset differ from implementation to implementation, and are here considered out of scope (for Fuseki see the [docs](https://jena.apache.org/documentation/fuseki2/fuseki-configuration.html)).
 
-When the triple store with an empty dataset is functional, the version data can be loaded. This is done completely through the [SPARQL 1.1 HTTP protocols](http://www.w3.org/TR/sparql11-protocol/) for query and update and the graph store protocol. The bash script for the loading itself, for creating the version diffs and the version history graph|Versions-and-Deltas-as-Named-Graphs with the interlinking triples is available as `[load_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_versions.sh)`. The load script creates a "version store" which implements the [[basic concepts|Versions-and-Deltas-as-Named-Graphs#basic-concepts]] of skos-history.
+When the triple store with an empty dataset is functional, the version data can be loaded. This is done completely through the [SPARQL 1.1 HTTP protocols](http://www.w3.org/TR/sparql11-protocol/) for query and update and the graph store protocol. The bash script for the loading itself, for creating the version diffs and the [[version history graph|Versions-and-Deltas-as-Named-Graphs#basic-concepts]] with the interlinking triples is available as `[load_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_versions.sh)`. The load script creates a "version store" which implements the [[basic concepts|Versions-and-Deltas-as-Named-Graphs#basic-concepts]] of skos-history.
 
 
 #### Config file
@@ -73,15 +73,31 @@ The [ISO25964/SKOS and dataset versioning](http://www.niso.org/schemas/iso25964/
 
 Having the version store with its metadate structures in place, it can be queried in a quite flexible and generic way via the [SPARQL 1.1 Query Language](http://www.w3.org/TR/sparql11-query/).
 
-For the example queries of the skos-history project, an environment have been set up which allows you to load queries from Github and execute them with one click - and also to modify them in an IDE-like environment for further exploration. This is triggerd by the [links to the example queries](https://github.com/jneubert/skos-history/blob/master/sparql/README.md), which normally executes the query on an example endpoint with version data from the [STW Thesaurus for Economics](http://zbw.eu/stw). With two additional request arguments, `&amp;endpoint=$QUERY_URIi` and `&amp;versionHistoryGraph=$SCHEMEURI/version`, the queries can be executed against the version store built in the previous step.
 
-(For the curious: The SPARQL Lab environment provided by [ZBW](http://www.zbw.eu/en/) is based on the [YASGUI](http://about.yasgui.org/) libraries, and extended to load queries from the web and to inject parameters into queries - e.g., two particular versions to compare - through http request arguments. The SPARQL Lab code is [publicly availible](https://github.com/jneubert/sparql-gui-gh)).
+#### An interactive environment
 
-The example queries cover the exploration of the version store (`version_overview`, `version_graph`, `service_graph`) as well as the basic change information (`added_concepts`, `deleted_concepts`, `changed_notations`), more subtle changes such as concept splits (`labels_moved_to_added_concepts`), queries for aggregated values or the history of single concepts through multiple versions (`concept_deltas`).
+For the example queries of the skos-history project, an environment have been set up which allows you to load queries from Github and execute them with one click - and also to modify them in an IDE-like environment for further exploration. This is triggerd by the [links to the example queries](https://github.com/jneubert/skos-history/blob/master/sparql/README.md), which normally executes the query on an example endpoint with version data from the [STW Thesaurus for Economics](http://zbw.eu/stw). With two additional request arguments, `&endpoint=$QUERY_URIi` and `&versionHistoryGraph=$SCHEMEURI/version`, the queries can be executed against the version store built in the previous step.
 
-These queries are intended to work with every SKOS vocabulary. Please feel free to experiment and possibly improve or adapt them to the specifics of the vocabulary at hand. If you store the adapted queries on the web (e.g., on Github), they can be loaded into the SPARQL Lab environment via the `&amp;queryRef=` parameter by URI.
+The SPARQL Lab environment allows for overriding the VALUES parameters of a query by request arguments with the same name. So if `&language=de` is added to the request, a default value `"en"` for a VALUES parameter `?language` in the query code is replaced with `"de"`, before the query is executed.
 
-We found it useful to start queries with a fairly standardized block of statements, which bind some variables for later use:
+_(For the curious: The SPARQL Lab environment is provided by [ZBW](http://www.zbw.eu/en/). It is based on the [YASGUI](http://about.yasgui.org/) libraries, and extended to load queries from the web and to inject parameters into queries through http request arguments. The SPARQL Lab code is [publicly availible](https://github.com/jneubert/sparql-gui-gh))._
+
+
+#### The example queries
+
+The [example queries](https://github.com/jneubert/skos-history/blob/master/sparql/README.md) cover the exploration of the version store (`version_overview`, `version_graph`, `service_graph`) as well as the basic change information (`added_concepts`, `deleted_concepts`, `changed_notations`), more subtle changes such as concept splits (`labels_moved_to_added_concepts`), queries for aggregated values or the history of single concepts across multiple versions (`concept_deltas`).
+
+These queries are intended to work with every SKOS vocabulary. Please feel free to experiment and possibly improve or adapt them to the specifics of the vocabulary at hand. If you store the adapted queries on the web (e.g., on Github), they can be loaded into the SPARQL Lab environment via the `&queryRef=` parameter by URI.
+
+
+#### Dataset-specific queries
+
+The set of [STW specific queries](https://github.com/jneubert/skos-history/blob/master/sparql/stw/README.md), which is in active use use for generating the [change reports](http://zbw.eu/stw/version/9.0/changes) on the production STW site, may provide further examples and suggestions, how vocabulary-specific features (such as the subject category system of STW) can be exploited to provide improved change information.
+
+
+#### Some boilerplate statements to begin with
+
+Maybe you want to query for something completely different. We found it useful to start queries with a fairly standardized block of statements, which bind some variables for later use:
 
 
 ```sparql
@@ -111,9 +127,10 @@ We found it useful to start queries with a fairly standardized block of statemen
   }
 ```
 
-This gives you the relevant old and new version graphs as well as insertions and deleteions graphs to deal with, as well as some other often-used variables defined in the VALUES clause.
+This gives you the relevant old and new version graphs as well as the insertions and deletions graphs to deal with, as well as some other often-used variables defined in the VALUES clause.
 
-The SPARQL Lab environment allows for overriding the VALUES parameters by request arguments with the same name - so if `&amp;&language=de` is added to the request, `?language` is bound with `"de"`.
 
-The set of [STW specific queries](https://github.com/jneubert/skos-history/blob/master/sparql/stw/README.md), which is in active use use for generating the [change reports](http://zbw.eu/stw/version/9.0/changes) on the production STW site, may provide further examples and suggestions, how vocabulary-specific features (such as the subject category system of STW) can be exploited to provide improved change information.
+#### Contributing custom queries
+
+If you found skos-history useful for exploring your vocabulary in perhaps unprecedented ways, please consider contributing to the project. We would happily include queries tailored for a particular vocabulary on a separate page, or link to a location where such queries can be found on the web.
 
