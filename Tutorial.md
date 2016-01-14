@@ -13,9 +13,9 @@ If you just want to learn about the skos-history approach and experiment with qu
 
 ### Creating the version store
 
-The steps to set up a SPARQL endpoint differ from implementation to implementation, and are here considered out of scope (for Fuseki see the [docs](https://jena.apache.org/documentation/fuseki2/fuseki-configuration.html)).
+The steps to set up a SPARQL triple store for a dataset differ from implementation to implementation, and are here considered out of scope (for Fuseki see the [docs](https://jena.apache.org/documentation/fuseki2/fuseki-configuration.html)).
 
-When the endpoint with an empty dataset is functional, the version data can be loaded. The bash script for this purpose, for creating the version diffs and the version history graph with the interlinking triples is available as [load_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_versions.sh).
+When the triple store with an empty dataset is functional, the version data can be loaded. The bash script for the loading itself, for creating the version diffs and the version history graph|Versions-and-Deltas-as-Named-Graphs with the interlinking triples is available as [load_versions.sh](https://github.com/jneubert/skos-history/blob/master/bin/load_versions.sh). The load script creates a "version store" which implements the [[basic concepts|Versions-and-Deltas-as-Named-Graphs#basic-concepts]] of skos-history.
 
 #### Config file
 
@@ -39,16 +39,18 @@ The file is sourced (executed as bash code) by the load script. The variables ar
 Variable  | Use
 ----------|----
 DATASET   | A short name for the SKOS dataset.
-BASEDIR   | Base directory for the location of the version files.
-FILENAME  | Fixed file name for all version files.
-VERSIONS  | List of version identifiers. These identifiers may be version numbers, or may be derived from dates, and must not include white space. The version files are expected by the load script under the full path `$BASEDIR/$VERSION/$FILENAME`.
+BASEDIR   | Base directory for the location of the version files to load.
+FILENAME  | File name for all version files. (Turtle syntax is expected for the content).
+VERSIONS  | List of version identifiers, in order from the oldest version to the current one. The identifiers must not include white space, they may be version numbers following any convention, or may be derived from dates. The version files are expected by the load script under the full path `$BASEDIR/$VERSION/$FILENAME`. The version identifiers are also used as part of the version and delta graph names. (For an example on how the version identifiers can be obtained dynamically, see [here](https://github.com/jneubert/skos-history/blob/master/bin/allars.config)).
 SCHEMEURI | The URI of the skos:ConceptScheme for the dataset.
-_ENDPOINT_| _Introduced here as a base URI within the config file (not used by the load script)_
+ENDPOINT  | _Introduced here as a base URI within the config file (not used by the load script)._
 UPDATE_URI| URI for a SPARQL Update endpoint.
 PUT_URI   | URI for an endpoint supporting the SPARQL Graph Store protocol.
-QUERY_URI | URI for a SPARQL Query endpoint. The QUERY_URI may be publicly accessible, whereas that would not be recommended for the UPDATE_URI and the PUT_URI.
+QUERY_URI | URI for a SPARQL Query endpoint. `$QUERY_URI` may be publicly accessible, whereas that would not be recommended for `$UPDATE_URI` and `$PUT_URI`.
 
 The endpoint URIs follow the Fuseki conventions; for [Sesame](http://rdf4j.org/), see an example [here](https://github.com/jneubert/skos-history/issues/16).
+
+Further [config files for other datasets](https://github.com/jneubert/skos-history/tree/master/bin) are availible as examples.
 
 #### Actual loading
 
@@ -56,6 +58,18 @@ After creating the dataset-specific config file, it should be possible the load 
 
     ./load_versions.sh -f {configfile}
 
+The load script creates deltas between every consecutive version (as determined by the sequence of identifiers in $VERSIONS), and, additionally, deltas between every version and the current one. The URI for the version history set is constructed as `$SCHEMEURI/version`, which is used as the base URI for version and delta graph names. (See the [[querying section|Tutorial#Querying-the-version-store]] of this tutorial on how to inspect the created data structures.)
+
+
 #### Additional tuning
 
+TODO (how to extract version dates from the data?)
+
+### Querying the version store
+
+TODO
+
+### Contributing
+
+TODO
 

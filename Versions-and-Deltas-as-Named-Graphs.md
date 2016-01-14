@@ -1,10 +1,10 @@
 ### Basic concepts
 
-The approach is based on a set of graphs within a SPARQL 1.1 compliant endpoint.
+The approach is based on a set of graphs within a SPARQL 1.1 compliant triple store.
 
 - Each version of the vocabulary is loaded as a named graph. (The default graph, which by some SPARQL implementations is exposed as a superset including all named graphs, is used only for placing a SPARQL service description.)
 - Deltas between the versions are computed via two SPARQL MINUS operations (ignoring blank nodes, which should not be essential to SKOS vocabularies). The resulting insertions and deletions triples for the delta are loaded as separate additional named graphs.
-- A [skos-history ontology (sh:)](http://www.essepuntato.it/lode/owlapi/http://rdf-translator.appspot.com/convert/n3/xml/http://raw.github.com/jneubert/skos-history/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://www.essepuntato.it/lode/owlapi/https://raw.githubusercontent.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl) (by Johan De Smedt) is used for describing the versions themselves. The versions and deltas are interlinked as follows (within a separate version history graph, which in particular points to the current version):
+- A [skos-history ontology (sh:)](http://www.essepuntato.it/lode/owlapi/http://rdf-translator.appspot.com/convert/n3/xml/http://raw.github.com/jneubert/skos-history/master/skos-history.ttl) is introduced for interlinking versions and deltas, and the [dataset versioning ontology (dsv:)](http://www.essepuntato.it/lode/owlapi/https://raw.githubusercontent.com/JohanDS/Dataset-versioning--for-KOS-data-sets-/master/DataSetVersioning.owl) (by Johan De Smedt) is used for describing the versions themselves. The versions and deltas are interlinked as follows (within a separate **version history graph**, which in particular points to the current version):
   - {dsv:VersionHistorySet} dsv:currentVersionRecord {dsv:VersionHistoryRecord}
   - {dsv:VersionHistorySet} void:sparqlEndpoint <endpointURI>
   - The version history records are sequenced by:
@@ -104,6 +104,6 @@ which contains the published SKOS versions of [STW Thesaurus for Economics](http
 Further SPARQL queries are available at [here](https://github.com/jneubert/skos-history/tree/master/sparql) and [here (STW specific queries)](https://github.com/jneubert/skos-history/tree/master/sparql/stw)  - contributions are welcome!
 
 
-### Note
+### Note on un-versioned vocabularies
 
 The method described here aims at versioned SKOS vocabularies. This includes vocabularies which are updated continuously (e.g., LCSH), *if* snapshots of the complete vocabulary can be taken and stored as files (e.g. every first of month), or are made available by the publisher (as it is the true for LCSH, too). It is not applicable to a continuous stream of vocabulary updates without the availability of such full snapshots.
