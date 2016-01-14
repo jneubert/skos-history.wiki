@@ -27,7 +27,7 @@ The approach is based on a set of graphs within a SPARQL 1.1 compliant triple st
 
 (The terms in curly braces denote an instance of the according class).
 
-These concepts are depicted here:
+These concepts are depicted here (using two versions of STW Thesaurus for Economics as examples):
 
 [[https://github.com/jneubert/skos-history/wiki/images/skos-history3.png]]
 
