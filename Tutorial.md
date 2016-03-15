@@ -101,11 +101,11 @@ Maybe you want to query for something completely different. We found it useful t
 
 
 ```sparql
-  # parameters
-  VALUES ( ?versionHistoryGraph ?oldVersion ?newVersion ?language ) {
-      ( <http://zbw.eu/stw/version> undef undef "en" )
-  }
   GRAPH ?versionHistoryGraph {
+    # parameters
+    VALUES ( ?versionHistoryGraph ?oldVersion ?newVersion ?language ) {
+        ( <http://zbw.eu/stw/version> undef undef "en" )
+    }
     # get the current and the previous version as default versions
     ?versionset dsv:currentVersionRecord/xhv:prev/dc:identifier ?previousVersion .
     ?versionset dsv:currentVersionRecord/dc:identifier ?latestVersion .
@@ -117,12 +117,12 @@ Maybe you want to query for something completely different. We found it useful t
       sh:deltaFrom/dc:identifier ?oldVersionSelected ;
       sh:deltaTo/dc:identifier ?newVersionSelected ;
       sh:deltaFrom/sh:usingNamedGraph/sd:name ?oldVersionGraph ;
-      sh:deltaTo/sh:usingNamedGraph/sd:name ?newVersionGraph ;
-      dcterms:hasPart ?insertions ;
-      dcterms:hasPart ?deletions .
+      sh:deltaTo/sh:usingNamedGraph/sd:name ?newVersionGraph .
     ?insertions a sh:SchemeDeltaInsertions ;
+      dcterms:isPartOf ?delta ;
       sh:usingNamedGraph/sd:name ?insertionsGraph .
     ?deletions a sh:SchemeDeltaDeletions ;
+      dcterms:isPartOf ?delta ;
       sh:usingNamedGraph/sd:name ?deletionsGraph .
   }
 ```
