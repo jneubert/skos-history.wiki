@@ -7,7 +7,7 @@ If you just want to learn about the skos-history approach and experiment with qu
 
 ### Requirements
 
-- A SPARQL 1.1 compliant triple store (such as Apache [Fuseki](https://jena.apache.org/documentation/fuseki2/)), accessible in read/write mode.
+- A SPARQL 1.1 compliant triple store, accessible in read/write mode. (A tutorial on setting up a Jena Fuseki 2 triple store is (available here](https://github.com/NatLibFi/Skosmos/wiki/InstallTutorial#install-jena-fuseki).)
 - For the data load script: An environment for executing bash scripts (any Linux should do, Cygwin may).
 
 
@@ -22,7 +22,7 @@ When the triple store with an empty dataset is functional, the version data can 
 
 It requires a dataset-specific config file, which describes where the version files can be found, and which endpoints can be used for loading and querying the data. As an example, the `yso.config` ([source](https://github.com/jneubert/skos-history/blob/master/bin/yso.config)) for the General Finnish Ontology (YSO) is given here:
 
-```bash
+```
 DATASET=yso
 BASEDIR=/home/sinpessa/tunk/skos-history-yso
 FILENAME=yso-skos.ttl
@@ -49,7 +49,7 @@ UPDATE_URI| URI for a SPARQL Update endpoint.
 PUT_URI   | URI for an endpoint supporting the SPARQL Graph Store protocol.
 QUERY_URI | URI for a SPARQL Query endpoint. `$QUERY_URI` may be publicly accessible, whereas that would not be recommended for `$UPDATE_URI` and `$PUT_URI`.
 
-The endpoint URIs in the example given above follow the [Fuseki](https://jena.apache.org/documentation/fuseki2/) conventions; for [Sesame](http://rdf4j.org/), see an example [here](https://github.com/jneubert/skos-history/issues/16).
+The endpoint URIs in the example given above follow the [Fuseki](https://jena.apache.org/documentation/fuseki2/) conventions; for [Sesame](http://rdf4j.org/), see an example [here](https://github.com/jneubert/skos-history/blob/master/bin/jel.sesame.config).
 
 Further [config files for other datasets](https://github.com/jneubert/skos-history/tree/master/bin) are availible as examples.
 
@@ -100,7 +100,7 @@ A set of [STW specific queries](https://github.com/jneubert/skos-history/blob/ma
 Maybe you want to query for something completely different. We found it useful to start queries with a fairly standardized block of statements, which bind some variables for later use:
 
 
-```perl
+```sparql
   # parameters
   VALUES ( ?versionHistoryGraph ?oldVersion ?newVersion ?language ) {
       ( <http://zbw.eu/stw/version> undef undef "en" )
