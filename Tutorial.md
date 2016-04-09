@@ -7,7 +7,7 @@ If you just want to learn about the skos-history approach and experiment with qu
 
 ### Requirements
 
-- A SPARQL 1.1 compliant triple store, accessible in read/write mode. (A tutorial on setting up a Jena Fuseki 2 triple store is (available here](https://github.com/NatLibFi/Skosmos/wiki/InstallTutorial#install-jena-fuseki).)
+- A SPARQL 1.1 compliant triple store, accessible in read/write mode. (A tutorial on setting up a Jena Fuseki 2 triple store is (available [here](https://github.com/NatLibFi/Skosmos/wiki/InstallTutorial#install-jena-fuseki).)
 - For the data load script: An environment for executing bash scripts (any Linux should do, Cygwin may).
 
 
