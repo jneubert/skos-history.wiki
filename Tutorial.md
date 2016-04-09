@@ -76,7 +76,7 @@ Having the version store with its metadate structures in place, it can be querie
 
 #### An interactive environment
 
-For the example queries of the skos-history project, an environment have been set up which allows you to load queries from Github and execute them with one click - and also to modify them in an IDE-like environment for further exploration. This is triggerd by the [links to the example queries](https://github.com/jneubert/skos-history/blob/master/sparql/README.md), which normally executes the query on an example endpoint with version data from the [STW Thesaurus for Economics](http://zbw.eu/stw). With two additional request arguments, `&endpoint=$QUERY_URI` and `&versionHistoryGraph=$SCHEMEURI/version`, the queries can be executed against the version store built in the previous step.
+For the example queries of the skos-history project, an environment have been set up which allows you to load queries from Github and execute them with one click - and also to modify them in an IDE-like environment for further exploration. This is triggerd by the [links to the example queries](https://github.com/jneubert/skos-history/blob/master/sparql/README.md), which normally executes the query on an example endpoint with version data from the [STW Thesaurus for Economics](http://zbw.eu/stw). With an additional request argument, `&endpoint=$QUERY_URI`, the queries can be executed against the version store built in the previous step.
 
 The SPARQL Lab environment allows for overriding the VALUES parameters of a query by request arguments with the same name. So if `&language=de` is added to the request, a default value `"en"` for a VALUES parameter `?language` in the query code is replaced with `"de"`, before the query is executed.
 
