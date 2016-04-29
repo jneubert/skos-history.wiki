@@ -1,5 +1,6 @@
 ### Publications
 
+* [skos-history: Exploiting Web Standards for Change Tracking in Knowledge Organization Systems](http://www2016.net/proceedings/companion/p275.pdf) (Developers Day, WWW 2016, Montréal)
 * [Change Tracking in Knowledge Organization Systems with skos-history](http://www.slideshare.net/jneubert/change-tracking-in-knowledge-organization-systems-with-skoshistory)  (DCMI/ASIST Webinar, 2016)
 * [skos-history at the National Library of Finland](http://tinyurl.com/skos-history-nlf) (DCMI/ASIST Webinar, 2016)
 * [Leveraging SKOS to trace the overhaul of the STW Thesaurus for Economics](http://hdl.handle.net/11108/203) (Paper DC-2015, Sao Paulo)
